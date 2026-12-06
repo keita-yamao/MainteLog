@@ -35,8 +35,14 @@ document.addEventListener("DOMContentLoaded", function() {
     for (let i = 0; i < sidebarItems.length; i++) {
         sidebarItems[i].addEventListener('click', function(event) {
             const offcanvasElement = document.getElementById('sidebarMenu');
-            const offcanvasInstance = bootstrap.Offcanvas.getInstance(offcanvasElement);
-            offcanvasInstance.hide();
+            //対象idの存在チェック
+            if (offcanvasElement) {
+                // Bootstrapのoffcanvasが未初期化時の場合はインスタンス化する
+                const offcanvasInstance = bootstrap.Offcanvas.getOrCreateInstance(offcanvasElement);
+                offcanvasInstance.hide();
+            }else{
+                console.error("id=`sidebarMenu`が見つかりません。");
+            }
         });
     };
 })
